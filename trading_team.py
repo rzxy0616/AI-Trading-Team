@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from market_data import get_all_market_data
 from technical_analysis import analyze
 from risk_manager import RiskManager
+from research_roles import research_all
 from paper_trader import (
     initialize,
     open_position,
@@ -19,11 +20,8 @@ SYMBOLS = ["BTCUSD", "ETHUSD", "ZECUSD"]
 INITIAL_BALANCE = 100.0
 LEVERAGE = 2
 MAX_LEVERAGE = 3
-# 每笔交易最大风险：模拟账户余额的 1%
 RISK_PER_TRADE = 0.01
-# 最大同时持仓数量
 MAX_OPEN_POSITIONS = 2
-# 止损止盈比例
 STOP_LOSS_RATE = 0.02
 TAKE_PROFIT_RATE = 0.03
 REPORT_FILE = "trading_report.json"
@@ -54,7 +52,7 @@ def calculate_position_size(balance, entry, stop_loss):
     return quantity
 def add_analysis_indicators(result, analysis):
     """
-    将技术分析指标完整写入交易报告。
+    将技术分析指标写入交易报告。
     """
     fields = [
         "ema20",
@@ -69,6 +67,23 @@ def add_analysis_indicators(result, analysis):
     ]
     for field in fields:
         result[field] = analysis.get(field)
+def build_trade_scenarios(entry):
+    """
+    生成多空假设止损止盈，仅用于审计。
+    不代表实际下单。
+    """
+    return {
+        "long_scenario": {
+            "entry": entry,
+            "stop_loss": entry * (1 - STOP_LOSS_RATE),
+            "take_profit": entry * (1 + TAKE_PROFIT_RATE),
+        },
+        "short_scenario": {
+            "entry": entry,
+            "stop_loss": entry * (1 + STOP_LOSS_RATE),
+            "take_profit": entry * (1 - TAKE_PROFIT_RATE),
+        }
+    }
 def run_trading_team():
     print("================================")
     print("       AI TRADING TEAM")
@@ -93,10 +108,10 @@ def run_trading_team():
         price = market.get("price")
         if safe_number(price) and float(price) > 0:
             prices[symbol] = float(price)
-    # 2. 先检查已有持仓
+    # 2. 检查已有持仓
     close_results = monitor_positions(prices)
-    for result in close_results:
-        print("持仓监控结果:", result)
+    for item in close_results:
+        print("持仓监控结果:", item)
     # 3. 获取当前账户
     account = get_account_summary()
     reports = []
@@ -129,14 +144,31 @@ def run_trading_team():
                 "status": "ANALYZED",
                 "trade_action": "NO_TRADE",
                 "reason": None,
+                "side": None,
+                "stop_loss": None,
+                "take_profit": None,
                 "risk_review": None,
-                "execution": None
+                "execution": None,
             }
-            # 透传全部新增技术指标
+            # 技术指标透传
             add_analysis_indicators(result, analysis)
-            # 6. 只接受明确的多空信号
+            # 多空假设计划，只用于审计
+            result.update(build_trade_scenarios(entry))
+            # 6. 运行三个独立研究角色
+            research = research_all(analysis)
+            bull_view = research["bull_view"]
+            bear_view = research["bear_view"]
+            director_view = research["director_view"]
+            result["bull_view"] = bull_view
+            result["bear_view"] = bear_view
+            result["director_view"] = director_view
+            # 7. 第一闸门：技术信号必须明确
             if signal not in ("WATCH_LONG", "WATCH_SHORT"):
-                result["reason"] = "No confirmed trading signal"
+                result["reason"] = "No confirmed technical signal"
+                result["strategy_confirmation"] = {
+                    "approved": False,
+                    "reason": "No confirmed technical signal"
+                }
                 reports.append(result)
                 print(json.dumps(
                     result,
@@ -144,22 +176,103 @@ def run_trading_team():
                     ensure_ascii=False
                 ))
                 continue
+            # 8. 确定交易方向
             side = (
                 "LONG"
                 if signal == "WATCH_LONG"
                 else "SHORT"
             )
-            # 7. 计算止损和止盈
+            result["side"] = side
+            # 9. 第二闸门：对应研究员必须支持
+            researcher_confirmed = (
+                bull_view.get("stance") == "BULL"
+                if side == "LONG"
+                else bear_view.get("stance") == "BEAR"
+            )
+            if not researcher_confirmed:
+                result["reason"] = "Research not confirmed"
+                result["strategy_confirmation"] = {
+                    "approved": False,
+                    "reason": "Research not confirmed",
+                    "researcher_confirmed": False,
+                    "director_confirmed": False,
+                    "no_conflict": (
+                        director_view.get(
+                            "conflict_with_technical"
+                        ) is False
+                    )
+                }
+                reports.append(result)
+                print(json.dumps(
+                    result,
+                    indent=2,
+                    ensure_ascii=False
+                ))
+                continue
+            # 10. 第三闸门：主管方向必须一致
+            director_confirmed = (
+                director_view.get("decision") == side
+            )
+            if not director_confirmed:
+                result["reason"] = "Strategy director rejected"
+                result["strategy_confirmation"] = {
+                    "approved": False,
+                    "reason": "Strategy director rejected",
+                    "researcher_confirmed": True,
+                    "director_confirmed": False,
+                    "no_conflict": (
+                        director_view.get(
+                            "conflict_with_technical"
+                        ) is False
+                    )
+                }
+                reports.append(result)
+                print(json.dumps(
+                    result,
+                    indent=2,
+                    ensure_ascii=False
+                ))
+                continue
+            # 11. 第四闸门：不能与技术信号冲突
+            no_conflict = (
+                director_view.get(
+                    "conflict_with_technical"
+                ) is False
+            )
+            if not no_conflict:
+                result["reason"] = "Technical conflict detected"
+                result["strategy_confirmation"] = {
+                    "approved": False,
+                    "reason": "Technical conflict detected",
+                    "researcher_confirmed": True,
+                    "director_confirmed": True,
+                    "no_conflict": False
+                }
+                reports.append(result)
+                print(json.dumps(
+                    result,
+                    indent=2,
+                    ensure_ascii=False
+                ))
+                continue
+            # 四项条件全部通过
+            result["strategy_confirmation"] = {
+                "approved": True,
+                "reason": "All four confirmation gates passed",
+                "researcher_confirmed": True,
+                "director_confirmed": True,
+                "no_conflict": True
+            }
+            # 12. 计算真实交易计划
             if side == "LONG":
                 stop_loss = entry * (1 - STOP_LOSS_RATE)
                 take_profit = entry * (1 + TAKE_PROFIT_RATE)
             else:
                 stop_loss = entry * (1 + STOP_LOSS_RATE)
                 take_profit = entry * (1 - TAKE_PROFIT_RATE)
-            result["side"] = side
             result["stop_loss"] = stop_loss
             result["take_profit"] = take_profit
-            # 8. 检查账户和持仓限制
+            # 13. 检查最大持仓数量
             account = get_account_summary()
             if account["open_positions"] >= MAX_OPEN_POSITIONS:
                 result["reason"] = "Maximum open positions reached"
@@ -171,6 +284,7 @@ def run_trading_team():
                 ))
                 continue
             balance = account["available_balance"]
+            # 14. 计算仓位
             quantity = calculate_position_size(
                 balance,
                 entry,
@@ -180,7 +294,7 @@ def run_trading_team():
                 result["reason"] = "Position size invalid"
                 reports.append(result)
                 continue
-            # 9. 风险审核
+            # 15. 风险审核
             risk_review = risk_manager.evaluate(
                 symbol=symbol,
                 side=side,
@@ -191,7 +305,6 @@ def run_trading_team():
                 leverage=LEVERAGE
             )
             result["risk_review"] = risk_review
-            # 风控结果必须明确允许
             if not isinstance(risk_review, dict):
                 result["reason"] = "Risk review invalid"
                 reports.append(result)
@@ -200,7 +313,7 @@ def run_trading_team():
                 result["reason"] = "Risk review not approved"
                 reports.append(result)
                 continue
-            # 10. 模拟开仓
+            # 16. 模拟开仓
             try:
                 execution = open_position(
                     symbol=symbol,
@@ -216,9 +329,7 @@ def run_trading_team():
                 result["execution"] = execution
                 result["reason"] = None
             except ValueError as error:
-                error_message = str(error)
-                # 重复持仓是正常交易拒绝，不是分析故障
-                if error_message == "Position already exists":
+                if str(error) == "Position already exists":
                     result["status"] = "NO_TRADE"
                     result["trade_action"] = "NO_TRADE"
                     result["reason"] = "Position already exists"
@@ -231,7 +342,6 @@ def run_trading_team():
                 ensure_ascii=False
             ))
         except Exception as error:
-            # 已经完成技术分析时，保留已有指标和风控信息
             if result is not None:
                 result["status"] = "ERROR"
                 result["trade_action"] = "NO_TRADE"
@@ -245,9 +355,9 @@ def run_trading_team():
                     "reason": str(error)
                 })
             print(f"{symbol} 处理失败: {error}")
-    # 11. 最终账户统计
+    # 17. 最终账户统计
     final_account = get_account_summary()
-    # 12. 生成完整报告
+    # 18. 生成完整报告
     final_report = {
         "team": "AI Trading Team",
         "timestamp": datetime.now(
