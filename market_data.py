@@ -3,10 +3,11 @@ from datetime import datetime, timezone
 
 BASE_URL = "https://api.kraken.com/0/public"
 
+# 内部统一使用 USD 报价，避免将 USD 误认为 USDT
 PAIRS = {
-    "BTCUSDT": "XBTUSD",
-    "ETHUSDT": "ETHUSD",
-    "ZECUSDT": "ZECUSD",
+    "BTCUSD": "XBTUSD",
+    "ETHUSD": "ETHUSD",
+    "ZECUSD": "ZECUSD",
 }
 
 
@@ -43,14 +44,15 @@ def get_market_data(symbol):
     price = float(ticker["c"][0])
     opening = float(ticker["o"])
 
-    change = (
-        (price - opening) / opening * 100
-        if opening else 0
-    )
+    if price <= 0 or opening <= 0:
+        raise ValueError("Invalid market price")
+
+    change = (price - opening) / opening * 100
 
     return {
         "symbol": symbol,
         "exchange_pair": pair,
+        "base_currency": symbol.replace("USD", ""),
         "quote_currency": "USD",
         "price": price,
         "change_24h": change,
@@ -72,6 +74,8 @@ def get_all_market_data():
         except Exception as error:
             results.append({
                 "symbol": symbol,
+                "quote_currency": "USD",
+                "source": "Kraken",
                 "error": str(error)
             })
 
