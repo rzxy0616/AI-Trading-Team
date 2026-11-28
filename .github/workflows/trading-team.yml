@@ -4,12 +4,18 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "paper_trading.db"
   workflow_dispatch:
   schedule:
     - cron: "0 */6 * * *"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: ai-trading-team
+  cancel-in-progress: false
 
 jobs:
   trading-team:
@@ -18,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -33,9 +41,23 @@ jobs:
         run: |
           python -m pytest -q
 
+      - name: Initialize persistent paper account
+        run: |
+          python -c "from paper_trader import initialize; initialize()"
+
       - name: Run AI Trading Team
         run: |
           python trading_team.py
+
+      - name: Save paper trading database
+        run: |
+          git config user.name "AI Trading Team Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add paper_trading.db
+          if ! git diff --cached --quiet; then
+            git commit -m "Update paper trading database"
+            git push origin HEAD:main
+          fi
 
       - name: Save trading report
         uses: actions/upload-artifact@v4
@@ -43,4 +65,12 @@ jobs:
           name: trading-report
           path: trading_report.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
+
+      - name: Save paper account backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-account-backup
+          path: paper_trading.db
+          if-no-files-found: error
+          retention-days: 30
