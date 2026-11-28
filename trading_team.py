@@ -1,4 +1,3 @@
-
 import json
 from datetime import datetime, timezone
 
@@ -38,8 +37,13 @@ def run_trading_team():
         try:
             market = market_map.get(symbol)
 
-            if not market or "error" in market:
-                raise ValueError("Market data unavailable")
+            if not market:
+                raise ValueError(f"Market data missing: {symbol}")
+
+            if "error" in market:
+                raise RuntimeError(
+                    f"Market data error: {market['error']}"
+                )
 
             analysis = analyze(symbol)
 
