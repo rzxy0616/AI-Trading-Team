@@ -1,61 +1,71 @@
 import requests
 from datetime import datetime, timezone
 
-API_HOSTS = [
-    "https://api.binance.com",
-    "https://api1.binance.com",
-    "https://api2.binance.com",
-    "https://api3.binance.com",
-    "https://api4.binance.com",
-]
+BASE_URL = "https://api.kraken.com/0/public"
 
-SYMBOLS = ["BTCUSDT", "ETHUSDT", "ZECUSDT"]
+PAIRS = {
+    "BTCUSDT": "XBTUSD",
+    "ETHUSDT": "ETHUSD",
+    "ZECUSDT": "ZECUSD",
+}
+
+
+def request_kraken(endpoint, params):
+    response = requests.get(
+        f"{BASE_URL}/{endpoint}",
+        params=params,
+        timeout=20,
+        headers={"User-Agent": "AI-Trading-Team/1.0"}
+    )
+
+    response.raise_for_status()
+    data = response.json()
+
+    if data.get("error"):
+        raise RuntimeError(str(data["error"]))
+
+    return data["result"]
 
 
 def get_market_data(symbol):
-    errors = []
+    if symbol not in PAIRS:
+        raise ValueError(f"Unsupported symbol: {symbol}")
 
-    for host in API_HOSTS:
-        url = f"{host}/api/v3/ticker/24hr"
+    pair = PAIRS[symbol]
 
-        try:
-            response = requests.get(
-                url,
-                params={"symbol": symbol},
-                headers={"User-Agent": "AI-Trading-Team/1.0"},
-                timeout=15
-            )
-
-            response.raise_for_status()
-            data = response.json()
-
-            if "lastPrice" not in data:
-                raise ValueError(f"Unexpected API response: {data}")
-
-            return {
-                "symbol": symbol,
-                "price": float(data["lastPrice"]),
-                "change_24h": float(data["priceChangePercent"]),
-                "high_24h": float(data["highPrice"]),
-                "low_24h": float(data["lowPrice"]),
-                "volume": float(data["volume"]),
-                "source": host,
-                "time": datetime.now(timezone.utc).isoformat()
-            }
-
-        except Exception as error:
-            errors.append(f"{host}: {type(error).__name__}: {error}")
-
-    raise RuntimeError(
-        f"All Binance endpoints failed for {symbol}: "
-        + " | ".join(errors)
+    result = request_kraken(
+        "Ticker",
+        {"pair": pair}
     )
+
+    ticker = next(iter(result.values()))
+
+    price = float(ticker["c"][0])
+    opening = float(ticker["o"])
+
+    change = (
+        (price - opening) / opening * 100
+        if opening else 0
+    )
+
+    return {
+        "symbol": symbol,
+        "exchange_pair": pair,
+        "quote_currency": "USD",
+        "price": price,
+        "change_24h": change,
+        "high_24h": float(ticker["h"][1]),
+        "low_24h": float(ticker["l"][1]),
+        "volume": float(ticker["v"][1]),
+        "source": "Kraken",
+        "time": datetime.now(timezone.utc).isoformat()
+    }
 
 
 def get_all_market_data():
     results = []
 
-    for symbol in SYMBOLS:
+    for symbol in PAIRS:
         try:
             results.append(get_market_data(symbol))
 
