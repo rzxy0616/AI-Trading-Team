@@ -1,37 +1,76 @@
+
 import requests
+
+BASE_URL = "https://api.kraken.com/0/public"
+
+PAIRS = {
+    "BTCUSDT": "XBTUSD",
+    "ETHUSDT": "ETHUSD",
+    "ZECUSDT": "ZECUSD",
+}
+
+INTERVALS = {
+    "5m": 5,
+    "15m": 15,
+    "1h": 60,
+    "4h": 240,
+}
 
 
 def get_klines(symbol, interval="15m", limit=100):
-    url = "https://api.binance.com/api/v3/klines"
+    if symbol not in PAIRS:
+        raise ValueError(f"Unsupported symbol: {symbol}")
+
+    if interval not in INTERVALS:
+        raise ValueError(f"Unsupported interval: {interval}")
 
     response = requests.get(
-        url,
+        f"{BASE_URL}/OHLC",
         params={
-            "symbol": symbol,
-            "interval": interval,
-            "limit": limit
+            "pair": PAIRS[symbol],
+            "interval": INTERVALS[interval]
         },
-        timeout=15
+        timeout=20
     )
 
     response.raise_for_status()
-
     data = response.json()
 
-    return [float(item[4]) for item in data]
+    if data.get("error"):
+        raise RuntimeError(str(data["error"]))
+
+    result = data["result"]
+
+    candles = next(
+        value for key, value in result.items()
+        if key != "last"
+    )
+
+    # 最后一根 K 线可能尚未收盘，剔除
+    candles = candles[:-1]
+
+    prices = [
+        float(candle[4])
+        for candle in candles[-limit:]
+    ]
+
+    if len(prices) < 27:
+        raise ValueError("Insufficient closed candles")
+
+    return prices
 
 
 def calculate_rsi(prices, period=14):
     if len(prices) <= period:
         return None
 
-    gains = []
-    losses = []
+    changes = [
+        prices[i] - prices[i - 1]
+        for i in range(1, len(prices))
+    ]
 
-    for i in range(1, len(prices)):
-        change = prices[i] - prices[i - 1]
-        gains.append(max(change, 0))
-        losses.append(max(-change, 0))
+    gains = [max(x, 0) for x in changes]
+    losses = [max(-x, 0) for x in changes]
 
     avg_gain = sum(gains[:period]) / period
     avg_loss = sum(losses[:period]) / period
@@ -59,7 +98,9 @@ def calculate_ema(prices, period):
     ema = sum(prices[:period]) / period
 
     for price in prices[period:]:
-        ema = (price - ema) * multiplier + ema
+        ema = (
+            (price - ema) * multiplier + ema
+        )
 
     return ema
 
@@ -75,7 +116,7 @@ def analyze(symbol):
     macd = ema12 - ema26
 
     if rsi is None:
-        raise ValueError("Insufficient price data")
+        raise ValueError("RSI calculation failed")
 
     if rsi < 30 and macd > 0:
         signal = "WATCH_LONG"
@@ -91,12 +132,14 @@ def analyze(symbol):
         "price": prices[-1],
         "rsi": round(rsi, 2),
         "macd": round(macd, 6),
-        "signal": signal
+        "signal": signal,
+        "timeframe": "15m",
+        "source": "Kraken"
     }
 
 
 if __name__ == "__main__":
-    for symbol in ["BTCUSDT", "ETHUSDT", "ZECUSDT"]:
+    for symbol in PAIRS:
         try:
             print(analyze(symbol))
         except Exception as error:
