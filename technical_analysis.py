@@ -1,12 +1,11 @@
-
 import requests
 
 BASE_URL = "https://api.kraken.com/0/public"
 
 PAIRS = {
-    "BTCUSDT": "XBTUSD",
-    "ETHUSDT": "ETHUSD",
-    "ZECUSDT": "ZECUSD",
+    "BTCUSD": "XBTUSD",
+    "ETHUSD": "ETHUSD",
+    "ZECUSD": "ZECUSD",
 }
 
 INTERVALS = {
