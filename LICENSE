@@ -1,0 +1,21 @@
+版权所有 (c) 2026 rzxy0616。保留所有权利。
+Copyright (c) 2026 rzxy0616. All rights reserved.
+
+本仓库及其全部内容（源代码、配置、提示词、文档）均为私有财产，未经版权所有者
+事先书面许可，任何人不得复制、分发、修改、公开传播、再许可或用于商业用途。
+查看本仓库不代表获得任何使用许可。
+
+This repository and all of its contents (source code, configuration, agent prompts
+and documentation) are proprietary. No permission is granted to copy, distribute,
+modify, publish, sublicense or use any part of it without prior written consent
+from the copyright holder. Access to this repository does not grant any license.
+
+---
+
+NOTICE: 本仓库是模拟盘（paper trading）研究系统，不包含任何实盘交易代码路径，
+不得用于真实资金下单。相关约束见 config/risk_rules.yaml（account.mode: paper_only、
+real_money_orders_allowed: false）以及启动时的安全校验。
+NOTICE: This repository is a paper-trading research system. It contains no
+live-trading code path and must not be used to place real-money orders. See
+config/risk_rules.yaml (account.mode: paper_only, real_money_orders_allowed: false)
+and the startup safety validation.
