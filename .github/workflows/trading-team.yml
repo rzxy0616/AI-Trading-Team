@@ -40,6 +40,7 @@ jobs:
       - name: Run safety tests
         run: |
           python -m pytest -q
+          python -m pytest -q test_paper_trader.py
 
       - name: Initialize persistent paper account
         run: |
