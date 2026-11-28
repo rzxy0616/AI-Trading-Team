@@ -1,1 +1,55 @@
+account:
+  mode: paper_only
+  simulated_balance_usd: 3000
+  live_trading_enabled: false
 
+markets:
+  equities:
+    exchanges: [NASDAQ, NYSE]
+    symbols: [NVDA, TSLA, AMD, AAPL, META, AMZN, MSFT]
+  forex_cfd:
+    symbols: [XAUUSD]
+
+risk:
+  max_loss_per_trade_usd: 15
+  max_risk_fraction: 0.005
+  max_daily_loss_usd: 90
+  max_daily_loss_fraction: 0.03
+  max_consecutive_losses: 3
+  dynamic_risk_allowed: true
+  dynamic_risk_can_exceed_limit: false
+
+execution:
+  automatic_order_submission: false
+  require_explicit_user_approval_for_every_order: true
+  allow_unapproved_order_changes: false
+  allow_unapproved_position_closing: false
+  real_money_orders_allowed: false
+  require_stop_loss: true
+  block_if_market_data_stale: true
+  block_if_api_unavailable: true
+  block_duplicate_orders: true
+
+trading:
+  style: scalping
+  timeframes: [1m, 5m, 15m, 1h]
+  scan_24_hours: true
+  execute_only_during_instrument_trading_hours: true
+
+strategies:
+  - breakout
+  - pullback
+  - vwap_mean_reversion
+  - historical_data_strategy_discovery
+
+kill_switch:
+  stop_at_daily_loss_limit: true
+  stop_after_consecutive_losses: 3
+  stop_on_stale_market_data: true
+  stop_on_risk_check_failure: true
+  require_manual_restart: true
+
+security:
+  api_keys_in_source_code: false
+  withdrawal_permission: false
+  secrets_in_github_repository: false
