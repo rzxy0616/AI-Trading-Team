@@ -1,20 +1,83 @@
 
 import json
+import math
 from datetime import datetime, timezone
 
 from market_data import get_all_market_data
 from technical_analysis import analyze
 from risk_manager import RiskManager
 
+from paper_trader import (
+    initialize,
+    open_position,
+    close_position,
+    monitor_positions,
+    get_account_summary,
+)
 
-# 所有行情统一使用 USD 报价
-SYMBOLS = ["BTCUSD", "ETHUSD", "ZECUSD"]
 
-# 模拟账户参数，不代表真实账户余额
-PAPER_BALANCE = 100.0
-LEVERAGE = 2
+# ==============================
+# 系统安全配置
+# ==============================
 
 MODE = "PAPER_ONLY"
+
+SYMBOLS = ["BTCUSD", "ETHUSD", "ZECUSD"]
+
+INITIAL_BALANCE = 100.0
+
+LEVERAGE = 2
+
+MAX_LEVERAGE = 3
+
+# 每笔交易最大风险：模拟账户余额的 1%
+RISK_PER_TRADE = 0.01
+
+# 每个币种只允许一笔持仓
+MAX_OPEN_POSITIONS = 2
+
+# 止损止盈比例
+STOP_LOSS_RATE = 0.02
+TAKE_PROFIT_RATE = 0.03
+
+REPORT_FILE = "trading_report.json"
+
+
+def safe_number(value):
+    try:
+        number = float(value)
+        return math.isfinite(number)
+    except (TypeError, ValueError):
+        return False
+
+
+def calculate_position_size(balance, entry, stop_loss):
+    """
+    根据账户风险比例计算模拟仓位。
+    """
+
+    risk_amount = balance * RISK_PER_TRADE
+
+    risk_per_unit = abs(entry - stop_loss)
+
+    if risk_per_unit <= 0:
+        return 0
+
+    quantity_by_risk = risk_amount / risk_per_unit
+
+    quantity_by_margin = (
+        balance * 0.25 * LEVERAGE / entry
+    )
+
+    quantity = min(
+        quantity_by_risk,
+        quantity_by_margin
+    )
+
+    if not safe_number(quantity) or quantity <= 0:
+        return 0
+
+    return quantity
 
 
 def run_trading_team():
@@ -23,6 +86,14 @@ def run_trading_team():
     print("       AI TRADING TEAM")
     print("================================")
 
+    if MODE != "PAPER_ONLY":
+        raise RuntimeError("Real trading is disabled")
+
+    initialize()
+
+    risk_manager = RiskManager()
+
+    # 1. 获取市场行情
     market_data = get_all_market_data()
 
     market_map = {
@@ -30,85 +101,157 @@ def run_trading_team():
         for item in market_data
     }
 
-    risk_manager = RiskManager()
+    prices = {}
+
+    for symbol in SYMBOLS:
+
+        market = market_map.get(symbol)
+
+        if not market or "error" in market:
+            continue
+
+        if market.get("quote_currency") != "USD":
+            continue
+
+        price = market.get("price")
+
+        if safe_number(price) and float(price) > 0:
+            prices[symbol] = float(price)
+
+    # 2. 先检查已有持仓
+    close_results = monitor_positions(prices)
+
+    for result in close_results:
+        print("持仓监控结果:", result)
+
+    # 3. 获取当前账户
+    account = get_account_summary()
+
+    balance = account["available_balance"]
 
     reports = []
 
+    # 4. 分析各个币种
     for symbol in SYMBOLS:
 
         print(f"\n分析资产: {symbol}")
 
         try:
+
             market = market_map.get(symbol)
 
             if not market:
-                raise ValueError(
-                    f"Market data missing: {symbol}"
-                )
+                raise ValueError("Market data missing")
 
             if "error" in market:
-                raise RuntimeError(
-                    f"Market data error: {market['error']}"
-                )
+                raise RuntimeError(market["error"])
 
-            # 强制检查报价货币
             if market.get("quote_currency") != "USD":
-                raise ValueError(
-                    "Quote currency mismatch: expected USD"
-                )
+                raise ValueError("Quote currency mismatch")
 
             entry = float(market["price"])
 
-            if entry <= 0:
-                raise ValueError("Invalid entry price")
+            if not safe_number(entry) or entry <= 0:
+                raise ValueError("Invalid market price")
 
-            # 技术分析使用相同的 USD 交易对标识
             analysis = analyze(symbol)
 
-            signal = analysis["signal"]
+            signal = analysis.get("signal", "NEUTRAL")
 
             result = {
                 "symbol": symbol,
-                "exchange_pair": market["exchange_pair"],
-                "base_currency": market["base_currency"],
-                "quote_currency": "USD",
                 "price": entry,
+                "quote_currency": "USD",
                 "change_24h": market["change_24h"],
-                "rsi": analysis["rsi"],
-                "macd": analysis["macd"],
+                "rsi": analysis.get("rsi"),
+                "macd": analysis.get("macd"),
                 "signal": signal,
-                "risk_review": None
+                "trade_action": "NO_TRADE",
+                "risk_review": None,
+                "execution": None
             }
 
-            if signal == "WATCH_LONG":
+            # 只接受明确的多空信号
+            if signal not in ("WATCH_LONG", "WATCH_SHORT"):
+                result["reason"] = "No confirmed trading signal"
+                reports.append(result)
+                continue
 
-                stop_loss = entry * 0.98
-                take_profit = entry * 1.03
+            side = (
+                "LONG"
+                if signal == "WATCH_LONG"
+                else "SHORT"
+            )
 
-                result["risk_review"] = risk_manager.evaluate(
-                    symbol=symbol,
-                    side="LONG",
-                    balance=PAPER_BALANCE,
-                    entry=entry,
-                    stop_loss=stop_loss,
-                    take_profit=take_profit,
-                    leverage=LEVERAGE
-                )
+            # 5. 计算止损和止盈
+            if side == "LONG":
 
-            elif signal == "WATCH_SHORT":
+                stop_loss = entry * (1 - STOP_LOSS_RATE)
+                take_profit = entry * (1 + TAKE_PROFIT_RATE)
 
-                stop_loss = entry * 1.02
-                take_profit = entry * 0.97
+            else:
 
-                result["risk_review"] = risk_manager.evaluate(
-                    symbol=symbol,
-                    side="SHORT",
-                    balance=PAPER_BALANCE,
-                    entry=entry,
-                    stop_loss=stop_loss,
-                    take_profit=take_profit,
-                    leverage=LEVERAGE
-                )
+                stop_loss = entry * (1 + STOP_LOSS_RATE)
+                take_profit = entry * (1 - TAKE_PROFIT_RATE)
+
+            # 6. 检查账户和持仓限制
+            account = get_account_summary()
+
+            if account["open_positions"] >= MAX_OPEN_POSITIONS:
+                result["reason"] = "Maximum open positions reached"
+                reports.append(result)
+                continue
+
+            balance = account["available_balance"]
+
+            quantity = calculate_position_size(
+                balance,
+                entry,
+                stop_loss
+            )
+
+            if quantity <= 0:
+                result["reason"] = "Position size invalid"
+                reports.append(result)
+                continue
+
+            # 7. 风险审核
+            risk_review = risk_manager.evaluate(
+                symbol=symbol,
+                side=side,
+                balance=balance,
+                entry=entry,
+                stop_loss=stop_loss,
+                take_profit=take_profit,
+                leverage=LEVERAGE
+            )
+
+            result["risk_review"] = risk_review
+
+            # 风控结果必须明确允许
+            if not isinstance(risk_review, dict):
+                result["reason"] = "Risk review invalid"
+                reports.append(result)
+                continue
+
+            if risk_review.get("approved") is not True:
+                result["reason"] = "Risk review not approved"
+                reports.append(result)
+                continue
+
+            # 8. 模拟开仓
+            execution = open_position(
+                symbol=symbol,
+                side=side,
+                entry=entry,
+                stop_loss=stop_loss,
+                take_profit=take_profit,
+                quantity=quantity,
+                leverage=LEVERAGE
+            )
+
+            result["trade_action"] = "PAPER_OPEN"
+            result["execution"] = execution
 
             reports.append(result)
 
@@ -122,13 +265,17 @@ def run_trading_team():
 
             reports.append({
                 "symbol": symbol,
-                "quote_currency": "USD",
                 "status": "ERROR",
+                "trade_action": "NO_TRADE",
                 "message": str(error)
             })
 
             print(f"{symbol} 分析失败: {error}")
 
+    # 9. 最终账户统计
+    final_account = get_account_summary()
+
+    # 10. 生成完整报告
     final_report = {
         "team": "AI Trading Team",
         "timestamp": datetime.now(
@@ -136,12 +283,14 @@ def run_trading_team():
         ).isoformat(),
         "mode": MODE,
         "account_currency": "USD",
-        "paper_balance": PAPER_BALANCE,
+        "paper_balance": INITIAL_BALANCE,
+        "account": final_account,
+        "closed_positions": close_results,
         "reports": reports
     }
 
     with open(
-        "trading_report.json",
+        REPORT_FILE,
         "w",
         encoding="utf-8"
     ) as file:
@@ -154,10 +303,10 @@ def run_trading_team():
         )
 
     print("\n================================")
-    print("AI TRADING TEAM ANALYSIS FINISHED")
-    print("报告已生成: trading_report.json")
+    print("AI TRADING TEAM FINISHED")
     print("交易模式: PAPER_ONLY")
-    print("账户货币: USD")
+    print("模拟账户:", final_account)
+    print("报告文件:", REPORT_FILE)
     print("================================")
 
 
