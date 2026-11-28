@@ -1,5 +1,7 @@
 # AI-Trading-Team
 
+[![CI — Safety Tests](https://github.com/rzxy0616/AI-Trading-Team/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/rzxy0616/AI-Trading-Team/actions/workflows/main.yml)
+
 AI Multi-Agent Trading System — **paper trading only**. Six agents, one job each, with
 hard risk gates, per-order user approval and a tamper-evident journal.
 
