@@ -1,4 +1,6 @@
+
 import sqlite3
+import math
 from datetime import datetime, timezone
 
 DB_PATH = "paper_trading.db"
@@ -6,6 +8,14 @@ DB_PATH = "paper_trading.db"
 INITIAL_BALANCE = 100.0
 FEE_RATE = 0.0005
 MAX_LEVERAGE = 3
+
+
+def valid_number(value):
+    try:
+        number = float(value)
+        return math.isfinite(number) and number > 0
+    except (TypeError, ValueError):
+        return False
 
 
 def connect():
@@ -70,14 +80,28 @@ def open_position(
 ):
     initialize()
 
+    if not isinstance(symbol, str) or not symbol.strip():
+        raise ValueError("Invalid symbol")
+
     if side not in ("LONG", "SHORT"):
         raise ValueError("Invalid side")
 
-    if min(entry, stop_loss, take_profit, quantity) <= 0:
-        raise ValueError("All prices and quantity must be positive")
+    if not all(valid_number(x) for x in (
+        entry, stop_loss, take_profit, quantity
+    )):
+        raise ValueError("Invalid price or quantity")
 
-    if not isinstance(leverage, int) or not 1 <= leverage <= MAX_LEVERAGE:
+    if (
+        isinstance(leverage, bool)
+        or not isinstance(leverage, int)
+        or not 1 <= leverage <= MAX_LEVERAGE
+    ):
         raise ValueError("Leverage exceeds simulation limit")
+
+    entry = float(entry)
+    stop_loss = float(stop_loss)
+    take_profit = float(take_profit)
+    quantity = float(quantity)
 
     if side == "LONG":
         valid = stop_loss < entry < take_profit
@@ -90,6 +114,7 @@ def open_position(
     notional = entry * quantity
     margin = notional / leverage
     entry_fee = notional * FEE_RATE
+    required = margin + entry_fee
 
     with connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -106,9 +131,7 @@ def open_position(
             "SELECT available_balance FROM account WHERE id=1"
         ).fetchone()
 
-        required = margin + entry_fee
-
-        if account["available_balance"] < required:
+        if account is None or account["available_balance"] < required:
             raise ValueError("Insufficient paper balance")
 
         conn.execute("""
@@ -140,8 +163,10 @@ def open_position(
 def close_position(symbol, exit_price, reason="MANUAL"):
     initialize()
 
-    if exit_price <= 0:
-        raise ValueError("Exit price must be positive")
+    if not valid_number(exit_price):
+        raise ValueError("Invalid exit price")
+
+    exit_price = float(exit_price)
 
     with connect() as conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -166,7 +191,7 @@ def close_position(symbol, exit_price, reason="MANUAL"):
 
         exit_fee = exit_price * qty * FEE_RATE
 
-        # 模拟逐仓强平保护：亏损不超过已占用保证金
+        # 简化逐仓保护：亏损最多消耗已占用保证金
         if raw_pnl < -margin + exit_fee:
             raw_pnl = -margin + exit_fee
             reason = "SIMULATED_LIQUIDATION"
@@ -175,15 +200,17 @@ def close_position(symbol, exit_price, reason="MANUAL"):
         total_fees = position["entry_fee"] + exit_fee
         net_pnl = gross_pnl - total_fees
 
+        returned_margin = max(
+            0.0,
+            margin + gross_pnl - exit_fee
+        )
+
         conn.execute("""
             UPDATE account
             SET available_balance = available_balance + ?,
                 realized_pnl = realized_pnl + ?
             WHERE id=1
-        """, (
-            margin + gross_pnl - exit_fee,
-            net_pnl
-        ))
+        """, (returned_margin, net_pnl))
 
         conn.execute("""
             INSERT INTO trades (
@@ -229,8 +256,10 @@ def monitor_positions(prices):
     for p in positions:
         price = prices.get(p["symbol"])
 
-        if price is None or price <= 0:
+        if not valid_number(price):
             continue
+
+        price = float(price)
 
         if p["side"] == "LONG":
             if price <= p["stop_loss"]:
@@ -242,7 +271,7 @@ def monitor_positions(prices):
                     close_position(p["symbol"], price, "TAKE_PROFIT")
                 )
 
-        else:
+        elif p["side"] == "SHORT":
             if price >= p["stop_loss"]:
                 results.append(
                     close_position(p["symbol"], price, "STOP_LOSS")
