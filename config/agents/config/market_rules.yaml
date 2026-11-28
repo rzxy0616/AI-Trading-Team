@@ -1,0 +1,100 @@
+# Market Rules V1.0
+
+markets:
+  US_EQUITIES:
+    enabled: true
+    exchanges:
+      - NASDAQ
+      - NYSE
+    watchlist:
+      - NVDA
+      - TSLA
+      - AMD
+      - AAPL
+      - META
+      - AMZN
+      - MSFT
+    universe: all_qualified_listed_symbols
+    instrument_type: equity_or_broker_verified_cfd
+
+  XAUUSD:
+    enabled: true
+    instrument_type: broker_verified_cfd
+    independent_risk_calculation: true
+    contract_specification_required: true
+
+timeframes:
+  entry: 1m
+  confirmation: 5m
+  trend: 15m
+  market_context: 1h
+
+scanning:
+  continuous_monitoring: true
+  scan_during_market_closed: true
+  execution_only_during_instrument_trading_hours: true
+  require_timestamp: true
+  require_data_source: true
+  require_quote_validation: true
+
+sessions:
+  US_EQUITIES:
+    premarket: "04:00-09:30 America/New_York"
+    regular: "09:30-16:00 America/New_York"
+    afterhours: "16:00-20:00 America/New_York"
+    verify_broker_trading_permission: true
+
+  XAUUSD:
+    use_broker_server_schedule: true
+    verify_holidays: true
+    verify_daily_breaks: true
+
+strategies:
+  breakout:
+    enabled: true
+    require_volume_confirmation: true
+    require_close_confirmation: true
+
+  pullback:
+    enabled: true
+    require_trend_confirmation: true
+
+  vwap_mean_reversion:
+    enabled: true
+    require_vwap_data: true
+    require_reversion_confirmation: true
+
+  historical_strategy_discovery:
+    enabled: true
+    require_out_of_sample_validation: true
+
+filters:
+  reject_stale_market_data: true
+  reject_missing_candles: true
+  reject_invalid_timestamps: true
+  reject_unknown_instrument_specs: true
+  reject_excessive_spread: true
+  reject_low_liquidity: true
+  reject_unverified_prices: true
+  reject_market_holiday: true
+  max_spread_equities: null
+  max_spread_xauusd: null
+  min_volume_equities: null
+
+news:
+  monitor_major_economic_events: true
+  monitor_earnings_events: true
+  block_trading_during_unverified_event_risk: true
+
+execution:
+  paper_only: true
+  require_shield_approval: true
+  require_explicit_user_approval: true
+  automatic_order_submission: false
+
+reporting:
+  include_data_source: true
+  include_timestamp: true
+  include_timeframe: true
+  include_setup_reason: true
+  include_block_reason: true
