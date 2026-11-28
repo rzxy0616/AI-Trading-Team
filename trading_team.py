@@ -1,3 +1,4 @@
+
 import json
 from datetime import datetime, timezone
 
@@ -6,11 +7,14 @@ from technical_analysis import analyze
 from risk_manager import RiskManager
 
 
-SYMBOLS = ["BTCUSDT", "ETHUSDT", "ZECUSDT"]
+# 所有行情统一使用 USD 报价
+SYMBOLS = ["BTCUSD", "ETHUSD", "ZECUSD"]
 
 # 模拟账户参数，不代表真实账户余额
-PAPER_BALANCE = 100
+PAPER_BALANCE = 100.0
 LEVERAGE = 2
+
+MODE = "PAPER_ONLY"
 
 
 def run_trading_team():
@@ -38,20 +42,36 @@ def run_trading_team():
             market = market_map.get(symbol)
 
             if not market:
-                raise ValueError(f"Market data missing: {symbol}")
+                raise ValueError(
+                    f"Market data missing: {symbol}"
+                )
 
             if "error" in market:
                 raise RuntimeError(
                     f"Market data error: {market['error']}"
                 )
 
+            # 强制检查报价货币
+            if market.get("quote_currency") != "USD":
+                raise ValueError(
+                    "Quote currency mismatch: expected USD"
+                )
+
+            entry = float(market["price"])
+
+            if entry <= 0:
+                raise ValueError("Invalid entry price")
+
+            # 技术分析使用相同的 USD 交易对标识
             analysis = analyze(symbol)
 
-            entry = market["price"]
             signal = analysis["signal"]
 
             result = {
                 "symbol": symbol,
+                "exchange_pair": market["exchange_pair"],
+                "base_currency": market["base_currency"],
+                "quote_currency": "USD",
                 "price": entry,
                 "change_24h": market["change_24h"],
                 "rsi": analysis["rsi"],
@@ -102,6 +122,7 @@ def run_trading_team():
 
             reports.append({
                 "symbol": symbol,
+                "quote_currency": "USD",
                 "status": "ERROR",
                 "message": str(error)
             })
@@ -113,7 +134,9 @@ def run_trading_team():
         "timestamp": datetime.now(
             timezone.utc
         ).isoformat(),
-        "mode": "PAPER_ONLY",
+        "mode": MODE,
+        "account_currency": "USD",
+        "paper_balance": PAPER_BALANCE,
         "reports": reports
     }
 
@@ -133,6 +156,8 @@ def run_trading_team():
     print("\n================================")
     print("AI TRADING TEAM ANALYSIS FINISHED")
     print("报告已生成: trading_report.json")
+    print("交易模式: PAPER_ONLY")
+    print("账户货币: USD")
     print("================================")
 
 
