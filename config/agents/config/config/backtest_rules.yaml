@@ -1,0 +1,106 @@
+# Backtest Rules V1.0
+
+backtesting:
+  enabled: true
+  mode: historical_simulation
+  paper_only: true
+  prohibit_live_trading: true
+
+data:
+  require_verified_source: true
+  require_timestamps: true
+  require_complete_ohlcv: true
+  reject_duplicate_candles: true
+  reject_missing_candles: true
+  normalize_timezone: UTC
+  prevent_future_data_leakage: true
+
+markets:
+  equities:
+    exchanges:
+      - NASDAQ
+      - NYSE
+    symbols:
+      - NVDA
+      - TSLA
+      - AMD
+      - AAPL
+      - META
+      - AMZN
+      - MSFT
+  forex_cfd:
+    symbols:
+      - XAUUSD
+    independent_contract_specifications: true
+
+timeframes:
+  - 1m
+  - 5m
+  - 15m
+  - 1h
+
+strategies:
+  breakout:
+    enabled: true
+  pullback:
+    enabled: true
+  vwap_mean_reversion:
+    enabled: true
+  ai_strategy_discovery:
+    enabled: true
+    require_parameter_stability: true
+
+validation:
+  chronological_split: true
+  training_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  prohibit_random_time_split: true
+  walk_forward_testing: true
+  out_of_sample_testing: true
+  prevent_lookahead_bias: true
+  prevent_survivorship_bias: true
+
+costs:
+  include_commission: true
+  include_spread: true
+  include_slippage: true
+  include_swap_when_applicable: true
+  reject_unknown_costs: true
+
+metrics:
+  calculate:
+    - trade_count
+    - win_rate
+    - profit_factor
+    - expectancy
+    - maximum_drawdown
+    - average_win
+    - average_loss
+    - net_profit
+    - sharpe_ratio
+  require_sample_size: 100
+  report_confidence_intervals: true
+
+risk:
+  reference_balance_usd: 3000
+  max_loss_per_trade_usd: 15
+  max_daily_loss_usd: 90
+  prohibit_risk_limit_optimization: true
+
+acceptance:
+  require_positive_out_of_sample_expectancy: true
+  require_cost_adjusted_profitability: true
+  require_parameter_stability: true
+  require_drawdown_report: true
+  require_sufficient_trade_count: true
+  no_guaranteed_profit_claims: true
+
+reporting:
+  include_data_source: true
+  include_test_period: true
+  include_parameters: true
+  include_cost_assumptions: true
+  include_all_metrics: true
+  include_failure_conditions: true
+  save_reproducible_results: true
