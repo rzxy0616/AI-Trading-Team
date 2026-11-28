@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+journals/*.jsonl
+.env
+.DS_Store

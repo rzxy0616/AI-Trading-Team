@@ -1,4 +1,6 @@
 # Market Rules V1.0
+# Relocated from the accidental config/agents/config/market_rules.yaml path and
+# extended with explicit data-quality thresholds used by Scout and Shield.
 
 markets:
   US_EQUITIES:
@@ -77,6 +79,7 @@ filters:
   reject_low_liquidity: true
   reject_unverified_prices: true
   reject_market_holiday: true
+  max_quote_age_seconds: 60
   max_spread_equities: null
   max_spread_xauusd: null
   min_volume_equities: null
