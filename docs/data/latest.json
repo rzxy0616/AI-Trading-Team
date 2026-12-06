@@ -1,0 +1,9 @@
+{
+  "mode": "PAPER_ONLY_NO_ORDER_EXECUTION",
+  "timestamp": null,
+  "markets": [],
+  "logs": [
+    {"timestamp": "2026-12-06", "message": "控制台已创建。等待市场扫描数据接入。"},
+    {"timestamp": "2026-12-06", "message": "真实钱包连接与真实订单执行保持关闭。"}
+  ]
+}
