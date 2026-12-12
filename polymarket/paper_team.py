@@ -17,7 +17,7 @@ DB_PATH = Path(os.getenv("POLYMARKET_DB", "polymarket/paper_trading.db"))
 STARTING_CASH = 50.0
 MIN_VOLUME_24H = 1000.0
 MAX_MARKETS = 500
-USER_AGENT = "AI-Trading-Team-PaperResearch/2.0"
+USER_AGENT = "AI-Trading-Team-PaperResearch/2.1"
 
 
 @dataclass(frozen=True)
@@ -194,7 +194,7 @@ def run_scan(limit: int = MAX_MARKETS, path: Path = DB_PATH) -> dict[str, Any]:
             "live_trading_enabled": False, "wallet_connected": False,
             "private_keys_required": False, "automatic_real_orders_enabled": False,
         },
-        "note": "Transparent momentum paper simulation with modeled fees and slippage; no profitability claim or independent fair-value forecast.",
+        "note": "Paper simulation requires two fresh independent ODDS evidence sources plus momentum; without them it fails closed. No profitability claim.",
     }
     write_dashboard(report, ledger)
     return report
