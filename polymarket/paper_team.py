@@ -153,10 +153,25 @@ def run_scan(limit: int = MAX_MARKETS, path: Path = DB_PATH) -> dict[str, Any]:
     liquid.sort(key=lambda m: (m.volume_24h, m.liquidity), reverse=True)
     save_snapshot(liquid, path)
 
+    # Independent ODDS evidence is optional but fail-closed: market quotes alone
+    # never become an independent forecast.
+    from polymarket.odds_engine import analyze_independent_probability
+    evidence_path = Path(os.getenv("ODDS_EVIDENCE_FILE", "polymarket/odds_evidence.json"))
+    try:
+        evidence_payload = json.loads(evidence_path.read_text(encoding="utf-8")) if evidence_path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        evidence_payload = {}
+    odds_by_token = {
+        market.token_id: analyze_independent_probability(
+            evidence_payload.get(market.token_id, []), market.price
+        )
+        for market in liquid
+    }
+
     # The simulator runs after the new snapshot is persisted. It can only write to
     # the isolated paper ledger; it has no wallet, signing or live-order client.
     from polymarket.simulator import run_paper_cycle, write_dashboard
-    ledger = run_paper_cycle(liquid, path)
+    ledger = run_paper_cycle(liquid, path, odds_by_token=odds_by_token)
 
     dashboard_markets = []
     with sqlite3.connect(path) as conn:
@@ -177,7 +192,11 @@ def run_scan(limit: int = MAX_MARKETS, path: Path = DB_PATH) -> dict[str, Any]:
                 "market_price": round(market.price, 4),
                 "volume_24h": round(market.volume_24h, 2),
                 "liquidity": round(market.liquidity, 2),
-                "decision": "MOMENTUM_CANDIDATE" if candidate else "WATCH_ONLY",
+                "odds": odds_by_token.get(market.token_id, {}),
+                "decision": "ODDS_AND_MOMENTUM_CANDIDATE" if (
+                    candidate and odds_by_token.get(market.token_id, {}).get("status") == "READY"
+                    and (odds_by_token.get(market.token_id, {}).get("edge") or 0) >= 0.03
+                ) else "WATCH_ONLY",
             })
 
     report = {
