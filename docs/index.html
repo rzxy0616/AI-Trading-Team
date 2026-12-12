@@ -52,13 +52,14 @@ async function load(){
   const trades=ledger.trades||[];$('count').textContent=trades.length;
   $('updated').textContent=scan.timestamp?'更新 '+new Date(scan.timestamp).toLocaleString():'尚无扫描时间';
   const markets=scan.markets||scan.top_markets||[];
-  if(markets.length){$('markets').innerHTML=markets.map(m=>'<tr><td>'+esc(m.question)+'</td><td>'+esc(m.outcome||'—')+'</td><td>'+((Number(m.market_price??m.price)*100).toFixed(1))+'%</td><td>).join('')}else rowEmpty('markets',6,'当前没有可展示的市场列表');
+  if(markets.length){$('markets').innerHTML=markets.map(m=>'<tr><td>'+esc(m.question)+'</td><td>'+esc(m.outcome||'—')+'</td><td>'+((Number(m.market_price??m.price)*100).toFixed(1))+'%</td><td>$'+fmt(m.volume_24h)+'</td><td>$'+fmt(m.liquidity)+'</td><td>'+(m.odds&&m.odds.independent_probability!=null?(Number(m.odds.independent_probability)*100).toFixed(1)+'%':'等待独立证据')+'</td><td>'+(m.odds&&m.odds.edge!=null?((Number(m.odds.edge)*100).toFixed(1)+'%'):'—')+'</td><td><span class="tag">'+esc(m.decision||'观察中')+'</span></td></tr>').join('')}else rowEmpty('markets',8,'当前没有可展示的市场列表');
   const positions=ledger.positions||[];if(positions.length){$('positions').innerHTML=positions.map(p=>'<tr><td>'+esc(p.question)+'</td><td>'+esc(p.outcome)+'</td><td>'+fmt(p.quantity)+'</td><td>'+Number(p.entry_price).toFixed(4)+'</td><td>'+Number(p.current_price).toFixed(4)+'</td><td>'+money(p.unrealized_pnl)+'</td></tr>').join('')}else rowEmpty('positions',6,'暂无模拟持仓');
   if(trades.length){$('trades').innerHTML=trades.slice().reverse().map(t=>'<tr><td>'+esc(t.timestamp||'')+'</td><td>'+esc(t.question||'')+'</td><td>'+esc(t.side||'')+'</td><td>'+Number(t.price||0).toFixed(4)+'</td><td>'+money(t.notional)+'</td><td>'+money(t.fee)+'</td><td>'+esc(t.status||'SIMULATED')+'</td></tr>').join('')}else rowEmpty('trades',7,'暂无模拟成交记录；系统目前仍处于只读研究阶段');
   const logs=scan.logs||[];$('logs').innerHTML=logs.length?logs.slice().reverse().map(l=>'<div class="log"><time>'+esc(l.timestamp||'')+'</time><span>'+esc(l.message||'')+'</span></div>').join(''):'<div class="empty">暂无运行日志</div>';
  }catch(e){$('updated').textContent='数据尚未接通';$('logs').innerHTML='<div class="empty">'+esc(e.message)+'；合并并部署后将自动读取数据。</div>'}
  $('refresh').textContent='刷新数据';
 }
+setInterval(load,30000);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('refresh').addEventListener('click',load);load();
 </script></body></html>+fmt(m.volume_24h)+'</td><td>).join('')}else rowEmpty('markets',6,'当前没有可展示的市场列表');
