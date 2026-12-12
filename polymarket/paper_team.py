@@ -4,8 +4,6 @@ import argparse
 import json
 import os
 import sqlite3
-import sys
-import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,10 +15,9 @@ from urllib.request import Request, urlopen
 GAMMA_BASE = "https://gamma-api.polymarket.com"
 DB_PATH = Path(os.getenv("POLYMARKET_DB", "polymarket/paper_trading.db"))
 STARTING_CASH = 50.0
-MAX_POSITION_FRACTION = 0.06
 MIN_VOLUME_24H = 1000.0
 MAX_MARKETS = 500
-USER_AGENT = "AI-Trading-Team-PaperResearch/1.0"
+USER_AGENT = "AI-Trading-Team-PaperResearch/2.0"
 
 
 @dataclass(frozen=True)
@@ -39,13 +36,11 @@ def utc_now() -> str:
 
 
 def fetch_markets(limit: int = MAX_MARKETS) -> list[dict[str, Any]]:
-    """Fetch public market metadata only; this function cannot place orders."""
+    """Read public Gamma market metadata only."""
     params = urlencode({
-        "active": "true",
-        "closed": "false",
+        "active": "true", "closed": "false",
         "limit": min(max(int(limit), 1), MAX_MARKETS),
-        "order": "volume24hr",
-        "ascending": "false",
+        "order": "volume24hr", "ascending": "false",
     })
     request = Request(
         f"{GAMMA_BASE}/markets?{params}",
@@ -91,11 +86,8 @@ def normalize_markets(rows: list[dict[str, Any]]) -> list[Market]:
             normalized.append(Market(
                 market_id=str(row.get("id") or row.get("conditionId") or ""),
                 question=str(row.get("question") or "Untitled market"),
-                outcome=str(outcome),
-                token_id=str(token_ids[index]),
-                price=price,
-                volume_24h=volume,
-                liquidity=liquidity,
+                outcome=str(outcome), token_id=str(token_ids[index]), price=price,
+                volume_24h=volume, liquidity=liquidity,
             ))
     return normalized
 
@@ -106,35 +98,23 @@ def initialize_db(path: Path = DB_PATH, starting_cash: float = STARTING_CASH) ->
         conn.execute("""
             CREATE TABLE IF NOT EXISTS account (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
-                starting_cash REAL NOT NULL,
-                cash REAL NOT NULL,
-                created_at TEXT NOT NULL
+                starting_cash REAL NOT NULL, cash REAL NOT NULL, created_at TEXT NOT NULL
             )
         """)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS market_snapshots (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                captured_at TEXT NOT NULL,
-                market_id TEXT NOT NULL,
-                token_id TEXT NOT NULL,
-                question TEXT NOT NULL,
-                outcome TEXT NOT NULL,
-                price REAL NOT NULL,
-                volume_24h REAL NOT NULL,
+                id INTEGER PRIMARY KEY AUTOINCREMENT, captured_at TEXT NOT NULL,
+                market_id TEXT NOT NULL, token_id TEXT NOT NULL, question TEXT NOT NULL,
+                outcome TEXT NOT NULL, price REAL NOT NULL, volume_24h REAL NOT NULL,
                 liquidity REAL NOT NULL
             )
         """)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS paper_orders (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                created_at TEXT NOT NULL,
-                token_id TEXT NOT NULL,
-                question TEXT NOT NULL,
-                outcome TEXT NOT NULL,
-                side TEXT NOT NULL CHECK (side IN ('BUY', 'SELL')),
-                price REAL NOT NULL,
-                notional REAL NOT NULL,
-                status TEXT NOT NULL CHECK (status = 'SIMULATED_ONLY')
+                id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL,
+                token_id TEXT NOT NULL, question TEXT NOT NULL, outcome TEXT NOT NULL,
+                side TEXT NOT NULL CHECK (side IN ('BUY', 'SELL')), price REAL NOT NULL,
+                notional REAL NOT NULL, status TEXT NOT NULL CHECK (status = 'SIMULATED_ONLY')
             )
         """)
         conn.execute(
@@ -172,38 +152,56 @@ def run_scan(limit: int = MAX_MARKETS, path: Path = DB_PATH) -> dict[str, Any]:
     liquid = [m for m in markets if m.volume_24h >= MIN_VOLUME_24H]
     liquid.sort(key=lambda m: (m.volume_24h, m.liquidity), reverse=True)
     save_snapshot(liquid, path)
-    summary = account_summary(path)
+
+    # The simulator runs after the new snapshot is persisted. It can only write to
+    # the isolated paper ledger; it has no wallet, signing or live-order client.
+    from polymarket.simulator import run_paper_cycle, write_dashboard
+    ledger = run_paper_cycle(liquid, path)
+
+    dashboard_markets = []
+    with sqlite3.connect(path) as conn:
+        for market in liquid[:100]:
+            history = conn.execute(
+                "SELECT price FROM market_snapshots WHERE token_id=? ORDER BY id DESC LIMIT 3",
+                (market.token_id,),
+            ).fetchall()
+            series = [float(row[0]) for row in reversed(history)]
+            candidate = (
+                len(series) == 3 and series[0] < series[1] < series[2]
+                and series[-1] - series[0] >= 0.02
+                and market.liquidity >= 1000 and market.price not in (0.01, 0.99)
+            )
+            dashboard_markets.append({
+                "market_id": market.market_id, "token_id": market.token_id,
+                "question": market.question, "outcome": market.outcome,
+                "market_price": round(market.price, 4),
+                "volume_24h": round(market.volume_24h, 2),
+                "liquidity": round(market.liquidity, 2),
+                "decision": "MOMENTUM_CANDIDATE" if candidate else "WATCH_ONLY",
+            })
+
     report = {
-        "mode": "PAPER_ONLY_NO_ORDER_EXECUTION",
+        "mode": "PAPER_ONLY",
         "timestamp": utc_now(),
         "markets_received": len(raw),
         "binary_outcomes_normalized": len(markets),
         "liquid_outcomes_saved": len(liquid),
-        "simulated_orders_this_run": 0,
-        "account": summary,
-        "top_markets": [
-            {
-                "question": m.question,
-                "outcome": m.outcome,
-                "market_price": round(m.price, 4),
-                "volume_24h": round(m.volume_24h, 2),
-                "liquidity": round(m.liquidity, 2),
-            }
-            for m in liquid[:10]
-        ],
+        "simulated_orders_this_run": len(ledger["actions"]),
+        "account": ledger["account"],
+        "markets": dashboard_markets,
+        "top_markets": dashboard_markets[:10],
         "safety": {
-            "live_trading_enabled": False,
-            "wallet_connected": False,
-            "private_keys_required": False,
-            "automatic_orders_enabled": False,
+            "live_trading_enabled": False, "wallet_connected": False,
+            "private_keys_required": False, "automatic_real_orders_enabled": False,
         },
-        "note": "This first milestone collects public market data and stores snapshots. It does not claim fair value, predict outcomes, or place simulated orders without a separately validated signal model.",
+        "note": "Transparent momentum paper simulation with modeled fees and slippage; no profitability claim or independent fair-value forecast.",
     }
+    write_dashboard(report, ledger)
     return report
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Polymarket public-data scanner (paper-only)")
+    parser = argparse.ArgumentParser(description="Polymarket public-data scanner and paper simulator")
     parser.add_argument("--limit", type=int, default=MAX_MARKETS)
     args = parser.parse_args()
     try:
@@ -212,10 +210,8 @@ def main() -> int:
         return 0
     except (URLError, TimeoutError, ValueError, sqlite3.Error) as exc:
         print(json.dumps({
-            "mode": "PAPER_ONLY_NO_ORDER_EXECUTION",
-            "timestamp": utc_now(),
-            "error": str(exc),
-            "safety": {"live_trading_enabled": False, "automatic_orders_enabled": False},
+            "mode": "PAPER_ONLY", "timestamp": utc_now(), "error": str(exc),
+            "safety": {"live_trading_enabled": False, "automatic_real_orders_enabled": False},
         }, ensure_ascii=False, indent=2))
         return 1
 
