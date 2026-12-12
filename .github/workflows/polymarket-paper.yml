@@ -17,10 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Checkout
+      - name: Checkout current branch
         uses: actions/checkout@v5
-        with:
-          ref: main
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -31,13 +29,15 @@ jobs:
         run: |
           python -m polymarket.paper_team --limit 500
       - name: Persist paper ledger and dashboard data
+        env:
+          TARGET_BRANCH: \${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/paper_state.db docs/data/latest.json docs/data/ledger.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Polymarket paper ledger and dashboard"
-            git push
+            git push origin "HEAD:\${TARGET_BRANCH}"
           else
             echo "No paper-state changes to persist."
           fi
