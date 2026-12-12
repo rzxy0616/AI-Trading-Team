@@ -74,7 +74,7 @@ def _equity(conn: sqlite3.Connection, cash: float, prices: dict[str, float]) -> 
     return cash + market_value, unrealized
 
 
-def run_paper_cycle(markets: list[Any], path: Path) -> dict[str, Any]:
+def run_paper_cycle(markets: list[Any], path: Path, odds_by_token: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """Auditable paper fills only. This module has no wallet or live-order integration."""
     from polymarket.paper_team import initialize_db
 
