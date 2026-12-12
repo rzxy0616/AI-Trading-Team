@@ -3,7 +3,14 @@
     "starting_cash": 50.0,
     "cash": 50.0,
     "realized_pnl": 0.0,
-    "unrealized_pnl": 0.0
+    "unrealized_pnl": 0.0,
+    "equity": 50.0,
+    "total_pnl": 0.0,
+    "win_rate": 0.0,
+    "closed_trades": 0,
+    "simulated_fills": 0,
+    "halted": false,
+    "halt_reason": ""
   },
   "positions": [],
   "trades": []

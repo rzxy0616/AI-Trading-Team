@@ -1,9 +1,1019 @@
 {
-  "mode": "PAPER_ONLY_NO_ORDER_EXECUTION",
-  "timestamp": null,
-  "markets": [],
+  "mode": "PAPER_ONLY",
+  "timestamp": "2026-12-12T19:35:01.826061+00:00",
+  "markets_received": 100,
+  "liquid_outcomes_saved": 98,
+  "markets": [
+    {
+      "market_id": "7771454",
+      "token_id": "474892146613376141106686881677455941108946799645445637454236405114813284352",
+      "question": "Dota 2: DO KONCA vs 1win - Game 1 Winner",
+      "outcome": "DO KONCA",
+      "market_price": 0.64,
+      "volume_24h": 1133364.71,
+      "liquidity": 73712.96,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7771454",
+      "token_id": "474892146613376141106686881677455941108946799645445637454236405114813284353",
+      "question": "Dota 2: DO KONCA vs 1win - Game 1 Winner",
+      "outcome": "1win",
+      "market_price": 0.36,
+      "volume_24h": 1133364.71,
+      "liquidity": 73712.96,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581177",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
+      "question": "Will Manchester City FC win on 2026-12-12?",
+      "outcome": "Yes",
+      "market_price": 0.135,
+      "volume_24h": 738789.88,
+      "liquidity": 41691.96,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581177",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850561",
+      "question": "Will Manchester City FC win on 2026-12-12?",
+      "outcome": "No",
+      "market_price": 0.865,
+      "volume_24h": 738789.88,
+      "liquidity": 41691.96,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581179",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894851072",
+      "question": "Will Chelsea FC win on 2026-12-12?",
+      "outcome": "Yes",
+      "market_price": 0.0255,
+      "volume_24h": 565201.15,
+      "liquidity": 181207.46,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581179",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894851073",
+      "question": "Will Chelsea FC win on 2026-12-12?",
+      "outcome": "No",
+      "market_price": 0.9745,
+      "volume_24h": 565201.15,
+      "liquidity": 181207.46,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7393476",
+      "token_id": "60334728322755728651948753466407142412171531973247759248865420413821215288990",
+      "question": "Iran full airspace closure by December 15, 2026?",
+      "outcome": "Yes",
+      "market_price": 0.481,
+      "volume_24h": 330837.54,
+      "liquidity": 30772.72,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7393476",
+      "token_id": "60730745928797065185120835367538680192781544605174726191127542798507314723678",
+      "question": "Iran full airspace closure by December 15, 2026?",
+      "outcome": "No",
+      "market_price": 0.519,
+      "volume_24h": 330837.54,
+      "liquidity": 30772.72,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7756919",
+      "token_id": "846539174259921933282078498978551107573772775312894825790485063007534579712",
+      "question": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+      "outcome": "Martin Landaluce",
+      "market_price": 0.845,
+      "volume_24h": 265485.13,
+      "liquidity": 143528.17,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7756919",
+      "token_id": "846539174259921933282078498978551107573772775312894825790485063007534579713",
+      "question": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+      "outcome": "Rei Sakamoto",
+      "market_price": 0.155,
+      "volume_24h": 265485.13,
+      "liquidity": 143528.17,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3128768",
+      "token_id": "29437165757872171455593111483309548889820974982069052877568301892400345063381",
+      "question": "Iran full airspace closure by December 31?",
+      "outcome": "Yes",
+      "market_price": 0.51,
+      "volume_24h": 227479.18,
+      "liquidity": 31550.06,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3128768",
+      "token_id": "38920824596940566520627325808924938453425845390003657036912369412019539683738",
+      "question": "Iran full airspace closure by December 31?",
+      "outcome": "No",
+      "market_price": 0.49,
+      "volume_24h": 227479.18,
+      "liquidity": 31550.06,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215013",
+      "token_id": "58421987972100586826330616250690474504359298033602990223828098109695719571344",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "outcome": "Yes",
+      "market_price": 0.745,
+      "volume_24h": 222134.79,
+      "liquidity": 438981.62,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215013",
+      "token_id": "63396423986062034636625373404202970920080078602349826866595954726582462497358",
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "outcome": "No",
+      "market_price": 0.255,
+      "volume_24h": 222134.79,
+      "liquidity": 438981.62,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581178",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850816",
+      "question": "Will Manchester City FC vs. Chelsea FC end in a draw?",
+      "outcome": "Yes",
+      "market_price": 0.835,
+      "volume_24h": 217449.5,
+      "liquidity": 47028.87,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7581178",
+      "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850817",
+      "question": "Will Manchester City FC vs. Chelsea FC end in a draw?",
+      "outcome": "No",
+      "market_price": 0.165,
+      "volume_24h": 217449.5,
+      "liquidity": 47028.87,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7770268",
+      "token_id": "592593290599129909551730938252038352016437863633254439168124983317391998976",
+      "question": "Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+      "outcome": "G2",
+      "market_price": 0.615,
+      "volume_24h": 209180.69,
+      "liquidity": 311682.82,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7770268",
+      "token_id": "592593290599129909551730938252038352016437863633254439168124983317391998977",
+      "question": "Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+      "outcome": "THE ONE",
+      "market_price": 0.385,
+      "volume_24h": 209180.69,
+      "liquidity": 311682.82,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669916",
+      "token_id": "747767454194760191960178142221977717403586719755992387912548481403807858688",
+      "question": "Devils vs. Bruins",
+      "outcome": "Devils",
+      "market_price": 0.9695,
+      "volume_24h": 187704.33,
+      "liquidity": 64868.87,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669916",
+      "token_id": "747767454194760191960178142221977717403586719755992387912548481403807858689",
+      "question": "Devils vs. Bruins",
+      "outcome": "Bruins",
+      "market_price": 0.0305,
+      "volume_24h": 187704.33,
+      "liquidity": 64868.87,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7704861",
+      "token_id": "495013581355509860045710083845370669159058820588754084202533816738418524160",
+      "question": "Bangladesh Tour of South Africa T20s: South Africa vs Bangladesh",
+      "outcome": "South Africa",
+      "market_price": 0.505,
+      "volume_24h": 180097.72,
+      "liquidity": 109176.36,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7704861",
+      "token_id": "495013581355509860045710083845370669159058820588754084202533816738418524161",
+      "question": "Bangladesh Tour of South Africa T20s: South Africa vs Bangladesh",
+      "outcome": "Bangladesh",
+      "market_price": 0.495,
+      "volume_24h": 180097.72,
+      "liquidity": 109176.36,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7771456",
+      "token_id": "880343784465251166811762526189133212095128587428217071486012261467533869056",
+      "question": "Dota 2: DO KONCA vs 1win (BO3) - DreamLeague Playoffs",
+      "outcome": "DO KONCA",
+      "market_price": 0.44,
+      "volume_24h": 174840.54,
+      "liquidity": 65171.37,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7771456",
+      "token_id": "880343784465251166811762526189133212095128587428217071486012261467533869057",
+      "question": "Dota 2: DO KONCA vs 1win (BO3) - DreamLeague Playoffs",
+      "outcome": "1win",
+      "market_price": 0.56,
+      "volume_24h": 174840.54,
+      "liquidity": 65171.37,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215012",
+      "token_id": "63563009510989471204377539732457086916124654411092982704760023438039220215330",
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "outcome": "Yes",
+      "market_price": 0.235,
+      "volume_24h": 172314.9,
+      "liquidity": 573697.15,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215012",
+      "token_id": "36342864926284644003283595741257595655709757799681943153551982143131732331338",
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "outcome": "No",
+      "market_price": 0.765,
+      "volume_24h": 172314.9,
+      "liquidity": 573697.15,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412604",
+      "token_id": "11933773406020105889040773607373193078899474016698537854067443230501034401557",
+      "question": "Bucks vs. Grizzlies",
+      "outcome": "Bucks",
+      "market_price": 0.245,
+      "volume_24h": 170261.34,
+      "liquidity": 272163.26,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412604",
+      "token_id": "110159967021524916074689146593707086901744691355311339958342935320068726697926",
+      "question": "Bucks vs. Grizzlies",
+      "outcome": "Grizzlies",
+      "market_price": 0.755,
+      "volume_24h": 170261.34,
+      "liquidity": 272163.26,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "6684984",
+      "token_id": "21449974998058969470633012519434032326778555080921351600243940089382423955930",
+      "question": "Will FURIA Win the PGL Major Singapore 2026?",
+      "outcome": "Yes",
+      "market_price": 0.625,
+      "volume_24h": 169792.01,
+      "liquidity": 296079.22,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "6684984",
+      "token_id": "107284318603127824141296897317338592741299671696589656327590665033388481497376",
+      "question": "Will FURIA Win the PGL Major Singapore 2026?",
+      "outcome": "No",
+      "market_price": 0.375,
+      "volume_24h": 169792.01,
+      "liquidity": 296079.22,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669911",
+      "token_id": "760377580171888867697994090117988704339686211973929861863090341369352290304",
+      "question": "Canadiens vs. Blue Jackets",
+      "outcome": "Canadiens",
+      "market_price": 0.725,
+      "volume_24h": 156572.19,
+      "liquidity": 78076.44,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669911",
+      "token_id": "760377580171888867697994090117988704339686211973929861863090341369352290305",
+      "question": "Canadiens vs. Blue Jackets",
+      "outcome": "Blue Jackets",
+      "market_price": 0.275,
+      "volume_24h": 156572.19,
+      "liquidity": 78076.44,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7584223",
+      "token_id": "528017254526241518029680813763521101921039850780083443357360358419458949120",
+      "question": "Spread: Real Racing Club (-2.5)",
+      "outcome": "Real Racing Club",
+      "market_price": 0.0165,
+      "volume_24h": 147345.41,
+      "liquidity": 54699.38,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7584223",
+      "token_id": "528017254526241518029680813763521101921039850780083443357360358419458949121",
+      "question": "Spread: Real Racing Club (-2.5)",
+      "outcome": "Real Betis Balompié",
+      "market_price": 0.9835,
+      "volume_24h": 147345.41,
+      "liquidity": 54699.38,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215014",
+      "token_id": "42452047366442275682382090045397807109079755041679563479952649068752467853296",
+      "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+      "outcome": "Yes",
+      "market_price": 0.0125,
+      "volume_24h": 146134.81,
+      "liquidity": 197473.65,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3215014",
+      "token_id": "98510419442387454895805766707264980500719881328500989992133076060209252362108",
+      "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+      "outcome": "No",
+      "market_price": 0.9875,
+      "volume_24h": 146134.81,
+      "liquidity": 197473.65,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1144471",
+      "token_id": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+      "question": "Will Satoshi move any Bitcoin in 2026?",
+      "outcome": "Yes",
+      "market_price": 0.015,
+      "volume_24h": 136170.83,
+      "liquidity": 255736.72,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1144471",
+      "token_id": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
+      "question": "Will Satoshi move any Bitcoin in 2026?",
+      "outcome": "No",
+      "market_price": 0.985,
+      "volume_24h": 136170.83,
+      "liquidity": 255736.72,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7762431",
+      "token_id": "455494385940152686684854484523687805893791533367214610319649330625641447424",
+      "question": "Kk Cacak 94 vs. OKK Beograd",
+      "outcome": "Kk Cacak 94",
+      "market_price": 0.515,
+      "volume_24h": 135487.83,
+      "liquidity": 103456.63,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7762431",
+      "token_id": "455494385940152686684854484523687805893791533367214610319649330625641447425",
+      "question": "Kk Cacak 94 vs. OKK Beograd",
+      "outcome": "OKK Beograd",
+      "market_price": 0.485,
+      "volume_24h": 135487.83,
+      "liquidity": 103456.63,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2853074",
+      "token_id": "43976511902268111041633866799555037330317427315454056847054364885183934986197",
+      "question": "Bab el-Mandeb Strait effectively closed by December 31?",
+      "outcome": "Yes",
+      "market_price": 0.016,
+      "volume_24h": 133668.89,
+      "liquidity": 155123.55,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2853074",
+      "token_id": "33460385394344753109351907923235209397225125746318923726067817676780036931403",
+      "question": "Bab el-Mandeb Strait effectively closed by December 31?",
+      "outcome": "No",
+      "market_price": 0.984,
+      "volume_24h": 133668.89,
+      "liquidity": 155123.55,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "561975",
+      "token_id": "13565458761220145250977753098276900790902214604876327357986816739576288755859",
+      "question": "Will Marco Rubio win the 2028 Republican presidential nomination?",
+      "outcome": "Yes",
+      "market_price": 0.2455,
+      "volume_24h": 128853.99,
+      "liquidity": 337236.79,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "561975",
+      "token_id": "75720156002519829912361786945091022242706922246722836126941546028340974330171",
+      "question": "Will Marco Rubio win the 2028 Republican presidential nomination?",
+      "outcome": "No",
+      "market_price": 0.7545,
+      "volume_24h": 128853.99,
+      "liquidity": 337236.79,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669961",
+      "token_id": "485770965740544984491740810172589823675577846928018945951891307395339517952",
+      "question": "Capitals vs. Avalanche",
+      "outcome": "Capitals",
+      "market_price": 0.445,
+      "volume_24h": 128262.77,
+      "liquidity": 99555.94,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669961",
+      "token_id": "485770965740544984491740810172589823675577846928018945951891307395339517953",
+      "question": "Capitals vs. Avalanche",
+      "outcome": "Avalanche",
+      "market_price": 0.555,
+      "volume_24h": 128262.77,
+      "liquidity": 99555.94,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7482923",
+      "token_id": "79981790750328289328493659284378836898481090084532637674445888332497633767198",
+      "question": "UFC 335: Charles Oliveira vs. Diego Lopes (Lightweight, Main Card)",
+      "outcome": "Charles Oliveira",
+      "market_price": 0.585,
+      "volume_24h": 121553.76,
+      "liquidity": 204338.1,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7482923",
+      "token_id": "31047493493703478724705460425564729143735170684501711286001935755240770624807",
+      "question": "UFC 335: Charles Oliveira vs. Diego Lopes (Lightweight, Main Card)",
+      "outcome": "Diego Lopes",
+      "market_price": 0.415,
+      "volume_24h": 121553.76,
+      "liquidity": 204338.1,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669921",
+      "token_id": "612723128686121197577242864962735241392930387193644402358692478907079196672",
+      "question": "Jets vs. Wild",
+      "outcome": "Jets",
+      "market_price": 0.365,
+      "volume_24h": 121337.6,
+      "liquidity": 205184.2,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7669921",
+      "token_id": "612723128686121197577242864962735241392930387193644402358692478907079196673",
+      "question": "Jets vs. Wild",
+      "outcome": "Wild",
+      "market_price": 0.635,
+      "volume_24h": 121337.6,
+      "liquidity": 205184.2,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2264328",
+      "token_id": "51308444364217538450493615474295421156909090806486317984535574801660314569304",
+      "question": "Russia x Ukraine ceasefire by December 31, 2026?",
+      "outcome": "Yes",
+      "market_price": 0.0355,
+      "volume_24h": 120398.48,
+      "liquidity": 202623.89,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2264328",
+      "token_id": "74076568846866714142503847026760702713555643778038790220454009063912340064073",
+      "question": "Russia x Ukraine ceasefire by December 31, 2026?",
+      "outcome": "No",
+      "market_price": 0.9645,
+      "volume_24h": 120398.48,
+      "liquidity": 202623.89,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7754528",
+      "token_id": "22857628159273830647135337727219973172854978724936350414549228330971331403610",
+      "question": "St. Bonaventure Bonnies vs. Temple Owls: O/U 138.5",
+      "outcome": "Over",
+      "market_price": 0.25,
+      "volume_24h": 119999.98,
+      "liquidity": 54.28,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7754528",
+      "token_id": "74289488469179831022807609482334088602946014264597641087057582534517109788674",
+      "question": "St. Bonaventure Bonnies vs. Temple Owls: O/U 138.5",
+      "outcome": "Under",
+      "market_price": 0.75,
+      "volume_24h": 119999.98,
+      "liquidity": 54.28,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7559111",
+      "token_id": "97047951952304121563496605741298117347531872394965325977694011127174476586331",
+      "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+      "outcome": "Yes",
+      "market_price": 0.135,
+      "volume_24h": 115273.5,
+      "liquidity": 93065.15,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7559111",
+      "token_id": "66219623570443193433246426673267723910069801722004906491843075755923125996273",
+      "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+      "outcome": "No",
+      "market_price": 0.865,
+      "volume_24h": 115273.5,
+      "liquidity": 93065.15,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412605",
+      "token_id": "23458544711165821673645167994029715583520078768029568404693130919351226765634",
+      "question": "Hornets vs. Wizards",
+      "outcome": "Hornets",
+      "market_price": 0.515,
+      "volume_24h": 114233.03,
+      "liquidity": 174206.11,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412605",
+      "token_id": "66823420180937298729684665981645993471784545849244433267470469381524426857643",
+      "question": "Hornets vs. Wizards",
+      "outcome": "Wizards",
+      "market_price": 0.485,
+      "volume_24h": 114233.03,
+      "liquidity": 174206.11,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7650777",
+      "token_id": "810312029026115160729580525765086515100734722279265616726844692053884928000",
+      "question": "Will Bitcoin dip to $44,000 December 7-13?",
+      "outcome": "Yes",
+      "market_price": 0.028,
+      "volume_24h": 113789.99,
+      "liquidity": 67663.25,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7650777",
+      "token_id": "810312029026115160729580525765086515100734722279265616726844692053884928001",
+      "question": "Will Bitcoin dip to $44,000 December 7-13?",
+      "outcome": "No",
+      "market_price": 0.972,
+      "volume_24h": 113789.99,
+      "liquidity": 67663.25,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7770281",
+      "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+      "question": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+      "outcome": "Natus Vincere",
+      "market_price": 0.375,
+      "volume_24h": 113558.9,
+      "liquidity": 493939.14,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7770281",
+      "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423105",
+      "question": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+      "outcome": "FURIA",
+      "market_price": 0.625,
+      "volume_24h": 113558.9,
+      "liquidity": 493939.14,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412637",
+      "token_id": "30402352113869764853665111941067404498367228748722856509425677745211170668352",
+      "question": "Timberwolves vs. Suns",
+      "outcome": "Timberwolves",
+      "market_price": 0.535,
+      "volume_24h": 110884.65,
+      "liquidity": 145265.7,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7412637",
+      "token_id": "110889619150384618749500522014321793572005400161710845759132309198217485342732",
+      "question": "Timberwolves vs. Suns",
+      "outcome": "Suns",
+      "market_price": 0.465,
+      "volume_24h": 110884.65,
+      "liquidity": 145265.7,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7747853",
+      "token_id": "88539732145830320056139948454212536915268643449528500920586973681968462959614",
+      "question": "Bucks vs. Grizzlies: O/U 223.5",
+      "outcome": "Over",
+      "market_price": 0.555,
+      "volume_24h": 109141.76,
+      "liquidity": 68020.99,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7747853",
+      "token_id": "96753659138056781188773280966709799008570758392406171571422485498943201831673",
+      "question": "Bucks vs. Grizzlies: O/U 223.5",
+      "outcome": "Under",
+      "market_price": 0.445,
+      "volume_24h": 109141.76,
+      "liquidity": 68020.99,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1393324",
+      "token_id": "50919421172639732504967614396703262359579542044801262887426876640287402795905",
+      "question": "Predict.fun FDV above $1B one day after launch?",
+      "outcome": "Yes",
+      "market_price": 0.0485,
+      "volume_24h": 108296.32,
+      "liquidity": 33077.14,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1393324",
+      "token_id": "10127954609132392083705707240208084573872164908801954773912779163086022872767",
+      "question": "Predict.fun FDV above $1B one day after launch?",
+      "outcome": "No",
+      "market_price": 0.9515,
+      "volume_24h": 108296.32,
+      "liquidity": 33077.14,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3128886",
+      "token_id": "86011229287950365043519117852041614651767455889324682112682327985496937935368",
+      "question": "US announces end of Iranian blockade by December 31, 2026?",
+      "outcome": "Yes",
+      "market_price": 0.0515,
+      "volume_24h": 106958.78,
+      "liquidity": 86017.27,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3128886",
+      "token_id": "39147524522707536456910747992621671433032838141439193264830818731544404472030",
+      "question": "US announces end of Iranian blockade by December 31, 2026?",
+      "outcome": "No",
+      "market_price": 0.9485,
+      "volume_24h": 106958.78,
+      "liquidity": 86017.27,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "679022",
+      "token_id": "55404192439775628931124671719520886657525387168536821457706619003199189099864",
+      "question": "Will David Lisnard win the 2027 French presidential election?",
+      "outcome": "Yes",
+      "market_price": 0.3425,
+      "volume_24h": 106585.23,
+      "liquidity": 624357.56,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "679022",
+      "token_id": "79358475953126059185096320578578995575874288599466094920037110232928386404141",
+      "question": "Will David Lisnard win the 2027 French presidential election?",
+      "outcome": "No",
+      "market_price": 0.6575,
+      "volume_24h": 106585.23,
+      "liquidity": 624357.56,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7751460",
+      "token_id": "845225168815780441532079891777262087756987657037265361773333528310374727680",
+      "question": "Counter-Strike: Metizport vs Infinite (BO3) - CCT Europe Playoffs",
+      "outcome": "Metizport",
+      "market_price": 0.345,
+      "volume_24h": 105189.2,
+      "liquidity": 40145.47,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7751460",
+      "token_id": "845225168815780441532079891777262087756987657037265361773333528310374727681",
+      "question": "Counter-Strike: Metizport vs Infinite (BO3) - CCT Europe Playoffs",
+      "outcome": "Infinite",
+      "market_price": 0.655,
+      "volume_24h": 105189.2,
+      "liquidity": 40145.47,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7638252",
+      "token_id": "651266906452747031040779343241806644611937277513109087954278521447288668160",
+      "question": "Will the price of Ethereum be above $1,500 on December 13?",
+      "outcome": "Yes",
+      "market_price": 0.11,
+      "volume_24h": 102712.13,
+      "liquidity": 38349.34,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7638252",
+      "token_id": "651266906452747031040779343241806644611937277513109087954278521447288668161",
+      "question": "Will the price of Ethereum be above $1,500 on December 13?",
+      "outcome": "No",
+      "market_price": 0.89,
+      "volume_24h": 102712.13,
+      "liquidity": 38349.34,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7750424",
+      "token_id": "23605244936324699572251991943306337619796594580520202363984495847902311652022",
+      "question": "Spread: Trail Blazers (-1.5)",
+      "outcome": "Trail Blazers",
+      "market_price": 0.495,
+      "volume_24h": 101587.73,
+      "liquidity": 170934.46,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7750424",
+      "token_id": "47874532152668385661088462311936269607661031658958968851927701016699079899016",
+      "question": "Spread: Trail Blazers (-1.5)",
+      "outcome": "Hawks",
+      "market_price": 0.505,
+      "volume_24h": 101587.73,
+      "liquidity": 170934.46,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "678416",
+      "token_id": "89576274136595202327975910079635847102293810595609428633134997662847357374694",
+      "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+      "outcome": "Yes",
+      "market_price": 0.385,
+      "volume_24h": 92063.43,
+      "liquidity": 122051.31,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "678416",
+      "token_id": "95857328899006698426560952919509163544152315663112942013127648104914930931076",
+      "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+      "outcome": "No",
+      "market_price": 0.615,
+      "volume_24h": 92063.43,
+      "liquidity": 122051.31,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2243297",
+      "token_id": "26581349382054409189680640260022986621270538404458754938164475396816106860966",
+      "question": "Will Boston Celtics win the 2027 NBA Finals?",
+      "outcome": "Yes",
+      "market_price": 0.085,
+      "volume_24h": 87708.74,
+      "liquidity": 283296.03,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "2243297",
+      "token_id": "86244383967682722276671267649138716350905219852788359298490648253439988317095",
+      "question": "Will Boston Celtics win the 2027 NBA Finals?",
+      "outcome": "No",
+      "market_price": 0.915,
+      "volume_24h": 87708.74,
+      "liquidity": 283296.03,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7729927",
+      "token_id": "624529859778601784602133610204065962087222276570359199029176305949240983552",
+      "question": "Will Ethereum reach $1,500 December 7-13?",
+      "outcome": "Yes",
+      "market_price": 0.35,
+      "volume_24h": 86094.54,
+      "liquidity": 35287.61,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7729927",
+      "token_id": "624529859778601784602133610204065962087222276570359199029176305949240983553",
+      "question": "Will Ethereum reach $1,500 December 7-13?",
+      "outcome": "No",
+      "market_price": 0.65,
+      "volume_24h": 86094.54,
+      "liquidity": 35287.61,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "679034",
+      "token_id": "94391324985187701312427605791553049327097814064787849723991205429060004737042",
+      "question": "Will Dominique de Villepin win the 2027 French presidential election?",
+      "outcome": "Yes",
+      "market_price": 0.0225,
+      "volume_24h": 85576.28,
+      "liquidity": 268192.18,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "679034",
+      "token_id": "26890459666562518130876295284144647143504759262811197504274347102239033858901",
+      "question": "Will Dominique de Villepin win the 2027 French presidential election?",
+      "outcome": "No",
+      "market_price": 0.9775,
+      "volume_24h": 85576.28,
+      "liquidity": 268192.18,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3740667",
+      "token_id": "114498483153293099452777263702418071347492013151124702867816152241031269138826",
+      "question": "Will One Nation win the third-most seats in the next Victorian state election?",
+      "outcome": "Yes",
+      "market_price": 0.033,
+      "volume_24h": 85060.68,
+      "liquidity": 55982.35,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "3740667",
+      "token_id": "61112461522722523065415042821577406142554173161592369281533580780771589559592",
+      "question": "Will One Nation win the third-most seats in the next Victorian state election?",
+      "outcome": "No",
+      "market_price": 0.967,
+      "volume_24h": 85060.68,
+      "liquidity": 55982.35,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1393323",
+      "token_id": "8061610049760651183618395993083860537916681556929885049768328097843265113373",
+      "question": "Predict.fun FDV above $800M one day after launch?",
+      "outcome": "Yes",
+      "market_price": 0.845,
+      "volume_24h": 84013.06,
+      "liquidity": 20038.08,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "1393323",
+      "token_id": "106743852420032062896126022912491525920553506512937594131305353231116232234117",
+      "question": "Predict.fun FDV above $800M one day after launch?",
+      "outcome": "No",
+      "market_price": 0.155,
+      "volume_24h": 84013.06,
+      "liquidity": 20038.08,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7278006",
+      "token_id": "55806284220717697596746250091525561531495657607944978786847058788156571096829",
+      "question": "Will the average Ornn H100 rental price in January 2027 be above $2.80?",
+      "outcome": "Yes",
+      "market_price": 0.605,
+      "volume_24h": 82012.91,
+      "liquidity": 35039.25,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7278006",
+      "token_id": "51426917934030973488929055462858187585608460870037610429552370924447182138741",
+      "question": "Will the average Ornn H100 rental price in January 2027 be above $2.80?",
+      "outcome": "No",
+      "market_price": 0.395,
+      "volume_24h": 82012.91,
+      "liquidity": 35039.25,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7646123",
+      "token_id": "617247245222796334235161113127217691203187172847525658637936912182504587264",
+      "question": "Prairie View A&M vs. South Carolina State",
+      "outcome": "Prairie View A&M",
+      "market_price": 0.855,
+      "volume_24h": 80319.97,
+      "liquidity": 107806.64,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7646123",
+      "token_id": "617247245222796334235161113127217691203187172847525658637936912182504587265",
+      "question": "Prairie View A&M vs. South Carolina State",
+      "outcome": "South Carolina State",
+      "market_price": 0.145,
+      "volume_24h": 80319.97,
+      "liquidity": 107806.64,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7692989",
+      "token_id": "1216847800058169367680664854265879987209510566052803915451324527594700800512",
+      "question": "Will CA River Plate win on 2026-12-12?",
+      "outcome": "Yes",
+      "market_price": 0.445,
+      "volume_24h": 80247.75,
+      "liquidity": 61558.44,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7692989",
+      "token_id": "1216847800058169367680664854265879987209510566052803915451324527594700800513",
+      "question": "Will CA River Plate win on 2026-12-12?",
+      "outcome": "No",
+      "market_price": 0.555,
+      "volume_24h": 80247.75,
+      "liquidity": 61558.44,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7435523",
+      "token_id": "44678653678466028138595516394007596413064370393801068960135206525290322847075",
+      "question": "Navy vs. Army: O/U 37.5",
+      "outcome": "Over",
+      "market_price": 0.575,
+      "volume_24h": 79407.87,
+      "liquidity": 111474.7,
+      "decision": "WATCH_ONLY"
+    },
+    {
+      "market_id": "7435523",
+      "token_id": "83771948542547160243447994073319723662474588793393553249295542896714129294485",
+      "question": "Navy vs. Army: O/U 37.5",
+      "outcome": "Under",
+      "market_price": 0.425,
+      "volume_24h": 79407.87,
+      "liquidity": 111474.7,
+      "decision": "WATCH_ONLY"
+    }
+  ],
   "logs": [
-    {"timestamp": "2026-12-06", "message": "控制台已创建。等待市场扫描数据接入。"},
-    {"timestamp": "2026-12-06", "message": "真实钱包连接与真实订单执行保持关闭。"}
-  ]
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "SCOUT：扫描 100 个公开市场，筛选 98 个流动性合格结果。"
+    },
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "ODDS：展示市场隐含概率，不冒充独立预测概率。"
+    },
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "SENTIMENT：当前未接入付费新闻模型，保持观察标签。"
+    },
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "STRATEGIST：仅使用三次快照的透明动量规则筛选模拟候选。"
+    },
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "RISK MANAGER：单笔名义金额上限为初始本金 6%，最多 2 个持仓，净值回撤 10% 熔断。"
+    },
+    {
+      "timestamp": "2026-12-12T19:35:01.826061+00:00",
+      "message": "EXECUTOR：仅写入模拟账本，没有钱包、签名或真实订单接口。"
+    }
+  ],
+  "safety": {
+    "live_trading_enabled": false,
+    "wallet_connected": false,
+    "real_orders_enabled": false
+  }
 }
