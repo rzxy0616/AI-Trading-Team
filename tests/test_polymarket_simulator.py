@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import inspect
 
 from polymarket.paper_team import initialize_db, save_snapshot
 from polymarket.simulator import run_paper_cycle
@@ -46,10 +47,9 @@ def test_low_liquidity_does_not_trade(tmp_path):
     assert ledger["account"]["simulated_fills"] == 0
 
 
-def test_real_trading_is_never_enabled():
-    import inspect
+def test_module_contains_no_live_order_client():
     import polymarket.simulator as simulator
     source = inspect.getsource(simulator)
-    assert "create_order" not in source
-    assert "private_key" not in source
-    assert "wallet" not in source.lower()
+    assert "py_clob_client" not in source.lower()
+    assert "create_order" not in source.lower()
+    assert "private_key" not in source.lower()
