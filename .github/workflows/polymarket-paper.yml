@@ -1,6 +1,11 @@
 name: Polymarket Paper Market Scanner
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "polymarket/**"
+      - ".github/workflows/polymarket-paper.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/10 * * * *"
