@@ -21,7 +21,8 @@ def test_three_snapshots_create_only_simulated_buy(tmp_path):
     initialize_db(db, 50.0)
     for price in (0.50, 0.51, 0.53):
         save_snapshot([M(price=price)], db)
-    ledger = run_paper_cycle([M()], db)
+    odds = {"t1": {"status": "READY", "edge": 0.05}}
+    ledger = run_paper_cycle([M()], db, odds_by_token=odds)
     assert ledger["account"]["starting_cash"] == 50.0
     assert ledger["account"]["simulated_fills"] == 1
     assert len(ledger["positions"]) == 1

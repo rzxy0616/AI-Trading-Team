@@ -74,13 +74,14 @@ def _equity(conn: sqlite3.Connection, cash: float, prices: dict[str, float]) -> 
     return cash + market_value, unrealized
 
 
-def run_paper_cycle(markets: list[Any], path: Path) -> dict[str, Any]:
+def run_paper_cycle(markets: list[Any], path: Path, odds_by_token: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """Auditable paper fills only. This module has no wallet or live-order integration."""
     from polymarket.paper_team import initialize_db
 
     initialize_db(path, STARTING_CASH)
     now = _now()
     by_token = _market_map(markets)
+    odds_by_token = odds_by_token or {}
     prices = {token: float(m.price) for token, m in by_token.items()}
     actions: list[str] = []
 
@@ -141,6 +142,9 @@ def run_paper_cycle(markets: list[Any], path: Path) -> dict[str, Any]:
         if not perf["halted"] and cash > MIN_NOTIONAL and open_count < MAX_OPEN_POSITIONS:
             for token, market in by_token.items():
                 if token in open_tokens or open_count >= MAX_OPEN_POSITIONS:
+                    continue
+                odds = odds_by_token.get(token, {})
+                if odds.get("status") != "READY" or float(odds.get("edge") or 0) < 0.03:
                     continue
                 if float(market.liquidity) < MIN_LIQUIDITY or float(market.volume_24h) < MIN_VOLUME_24H:
                     continue
